@@ -267,7 +267,7 @@ function setupFilter(barId, itemSelector, dataAttr) {
     bar.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
 
-    const val = btn.dataset[dataAttr];
+    const val = btn.dataset[dataAttr] || btn.dataset.filter;
     items.forEach((item) => {
       const tokens = (item.dataset[dataAttr] || "").split(" ");
       if (val === "all" || tokens.includes(val)) {
