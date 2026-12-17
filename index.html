@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayushman Choudhary // Future-Tech 3D Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- WebGL 3D Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Ambient Grid & Scanline Overlay -->
+  <div class="hud-grid" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Floating HUD Navbar -->
+  <header class="hud-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-hex">AC</span>
+        <span class="brand-text">AYUSHMAN<span class="accent">.OS</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about"><span>01</span>Identity</a>
+        <a href="#experience"><span>02</span>SRIJAN &amp; ACP</a>
+        <a href="#projects"><span>03</span>Projects</a>
+        <a href="#honors"><span>04</span>Honors</a>
+        <a href="#academics"><span>05</span>Academics</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="assets/Ayushman_Choudhary_Resume.pdf" target="_blank" class="btn-hud primary">
+          <span>Resume PDF</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="telemetry-pill">
+            <span class="pulse-dot"></span>
+            <span>NODE ONLINE // CLASS X · AGE 16 · NAGPUR, INDIA</span>
+          </div>
+
+          <h1 class="hero-title">
+            AYUSHMAN<br />
+            <span class="holo-gradient">CHOUDHARY</span>
+          </h1>
+
+          <div class="type-line">
+            <span class="mono-prefix">&gt;_</span>
+            <span id="roleTyper" class="role-text">Full-Stack AI &amp; Computer Vision Builder</span>
+            <span class="cursor-blink">|</span>
+          </div>
+
+          <p class="hero-desc">
+            National science &amp; mathematics Olympiad medalist and AI-native builder shipping real-world assistive tech, machine-learning platforms, and 3D cloud apps—with <strong>61+ public repositories</strong> and a <strong>98.20%+</strong> academic record.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-3d glow-cyan">
+              <span>Explore 3D Project Deck</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="assets/Ayushman_Choudhary_Resume.pdf" target="_blank" class="btn-3d glass">
+              <span>View 3-Page Resume</span>
+            </a>
+            <a href="https://github.com/Ayushman-Choudhary622" target="_blank" class="btn-3d glass">
+              <span>GitHub (61 Repos)</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 3D Floating Hologram Portrait Card -->
+        <div class="hero-holo reveal">
+          <div class="holo-card tilt-card" data-tilt-max="14">
+            <div class="holo-ring ring-outer"></div>
+            <div class="holo-ring ring-inner"></div>
+            <div class="holo-corners">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="holo-top-bar">
+              <span class="mono">ID // ACP-010</span>
+              <span class="status-tag">VERIFIED</span>
+            </div>
+            <div class="holo-photo-wrap">
+              <img src="assets/ayushman_photo.jpg" alt="Ayushman Choudhary Portrait" />
+              <div class="scan-beam"></div>
+            </div>
+            <div class="holo-meta">
+              <div class="holo-name">Ayushman Choudhary</div>
+              <div class="holo-sub">Founder, ACP · SRIJAN Intern · vivo Ignite Top 5</div>
+              <div class="holo-chips">
+                <span>Python / TS</span>
+                <span>MediaPipe CV</span>
+                <span>Next.js / Three.js</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Telemetry Metrics Strip -->
+      <div class="container kpi-grid reveal">
+        <div class="kpi-card tilt-card" data-tilt-max="10">
+          <div class="kpi-num"><span class="count-up" data-target="98.2" data-decimals="2">0</span>%<span class="plus">+</span></div>
+          <div class="kpi-label">4-Year CBSE Avg · 100/100 Math, Sanskrit &amp; AI</div>
+        </div>
+        <div class="kpi-card tilt-card gold" data-tilt-max="10">
+          <div class="kpi-num">Top <span class="count-up" data-target="5" data-decimals="0">0</span></div>
+          <div class="kpi-label">vivo Ignite Nationally · ₹75,000 Scholarship (38K+ entries)</div>
+        </div>
+        <div class="kpi-card tilt-card indigo" data-tilt-max="10">
+          <div class="kpi-num">#<span class="count-up" data-target="1" data-decimals="0">0</span> West Zone</div>
+          <div class="kpi-label">VVM National Camp (3.1L+ students · IIT Gandhinagar)</div>
+        </div>
+        <div class="kpi-card tilt-card emerald" data-tilt-max="10">
+          <div class="kpi-num"><span class="count-up" data-target="61" data-decimals="0">0</span>+</div>
+          <div class="kpi-label">Public GitHub Repositories &amp; Live Cloud Deployments</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT & SRIJAN ==================== -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="sec-title-wrap reveal">
+          <span class="sec-kicker">01 // MISSION &amp; IDENTITY</span>
+          <h2 class="sec-title">Bridging <span class="accent">Deep Science</span> &amp; <span class="accent-indigo">AI-Native Engineering</span></h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-panel tilt-card reveal" data-tilt-max="6">
+            <h3>Human-First Builder &amp; "Vibe Coder"</h3>
+            <p>
+              I'm a 16-year-old Class 10 student at <strong>Bhavan's B.P. Vidya Mandir, Ashti (Nagpur)</strong> and Founder of <strong>Ayushman Choudhary Productions (ACP)</strong>. I heavily leverage AI agents and Large Language Models alongside core engineering fundamentals in Python, TypeScript, and Computer Vision to prototype and ship software at 10x speed.
+            </p>
+            <p>
+              My philosophy is simple: build robust, affordable, and impactful technology without bloated cost barriers—whether that means an <strong>₹885 eye-blink wearable</strong> for paralyzed patients or a <strong>₹0-cloud ML career intelligence engine</strong> for students.
+            </p>
+            <div class="social-row">
+              <a href="mailto:ayushman.choudhary2711@gmail.com" class="mini-pill">ayushman.choudhary2711@gmail.com</a>
+              <a href="https://www.linkedin.com/in/ayushman-choudhary-893b4a314/" target="_blank" class="mini-pill">LinkedIn ↗</a>
+              <a href="https://github.com/Ayushman-Choudhary622" target="_blank" class="mini-pill">GitHub ↗</a>
+            </div>
+          </div>
+
+          <div id="experience" class="glass-panel tilt-card reveal" data-tilt-max="6">
+            <h3>SRIJAN National Winner Internship (Jul – Aug 2026)</h3>
+            <p>
+              Selected among National Level Winners of <strong>Vidyarthi Vigyan Manthan (VVM 2025–26)</strong> by Vijnana Bharati, NCSM, and NCERT for an intensive scientific immersion in Bhopal across India's premier research labs:
+            </p>
+            <div class="lab-cloud">
+              <span>ISRO Master Control Facility (MCF)</span>
+              <span>DRDO</span>
+              <span>AIIMS Bhopal</span>
+              <span>IISER Bhopal</span>
+              <span>CSIR-AMPRI</span>
+              <span>CIPET Bhopal</span>
+              <span>MPCST</span>
+              <span>NITTTR Bhopal</span>
+              <span>SPA Bhopal</span>
+              <span>IGRMS</span>
+              <span>CM House Bhopal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3D PROJECT DECK ==================== -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="sec-head-flex reveal">
+          <div>
+            <span class="sec-kicker">03 // ENGINEERING ARTIFACTS</span>
+            <h2 class="sec-title">Flagship <span class="accent">3D &amp; AI Projects</span></h2>
+          </div>
+          <div class="filter-bar" id="projectFilters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="ai">AI &amp; Computer Vision</button>
+            <button class="filter-btn" data-filter="fullstack">Full-Stack &amp; Cloud</button>
+            <button class="filter-btn" data-filter="3d">3D &amp; WebAR</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project IRIS -->
+          <article class="proj-card tilt-card featured-glow reveal" data-cat="ai" data-tilt-max="9">
+            <div class="proj-header">
+              <span class="proj-index">01</span>
+              <span class="badge gold">vivo Ignite Top 5 · ₹75K</span>
+            </div>
+            <h3>Project IRIS — Infrared Reflective Interface System</h3>
+            <p>
+              An ₹885 hands-free cursor, rotation- &amp; illumination-invariant blink-to-click eye controller, and Quantum Dwell Hover-Lock wearable suite engineered for individuals with ALS, Locked-In Syndrome, and severe motor paralysis. Includes a research paper (<code>IRIS_v2_Research_Paper.pdf</code>) and 20+ lighting benchmarks.
+            </p>
+            <div class="tech-tags">
+              <span>Python</span><span>MediaPipe 478 Landmarks</span><span>TypeScript</span><span>Computer Vision</span>
+            </div>
+            <div class="proj-actions">
+              <a href="https://ayushman-choudhary622.github.io/IRIS-PYTHON-ALL/" target="_blank" class="link-btn primary">Live Showcase ↗</a>
+              <a href="https://github.com/Ayushman-Choudhary622/IRIS-PYTHON-ALL" target="_blank" class="link-btn">Python Repo ↗</a>
+              <a href="https://github.com/Ayushman-Choudhary622/IRIS-UNIVERSAL-APP" target="_blank" class="link-btn">Universal App ↗</a>
+            </div>
+          </article>
+
+          <!-- PathForge -->
+          <article class="proj-card tilt-card reveal" data-cat="ai fullstack" data-tilt-max="9">
+            <div class="proj-header">
+              <span class="proj-index">02</span>
+              <span class="badge gold">SVC Hackathon Winner</span>
+            </div>
+            <h3>PathForge — AI Education &amp; Career Intelligence</h3>
+            <p>
+              ₹0-cloud student intelligence platform trained in Python on 1,500 records (<strong>Ridge R² = 0.8988</strong>, <strong>97.1% risk accuracy</strong>, 5-fold CV), featuring a 12-month goal simulator, live GitHub API code-proof checker, and voice interview trainer measuring WPM &amp; filler words.
+            </p>
+            <div class="tech-tags">
+              <span>TypeScript</span><span>scikit-learn</span><span>SQLite</span><span>SpeechRecognition</span><span>Vercel</span>
+            </div>
+            <div class="proj-actions">
+              <a href="https://path-forge-ai-education-career-inte.vercel.app/" target="_blank" class="link-btn primary">Live App ↗</a>
+              <a href="https://github.com/Ayushman-Choudhary622/PathForge-AI-Education-Career-Intelligence-Platform" target="_blank" class="link-btn">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- AyuShare -->
+          <article class="proj-card tilt-card reveal" data-cat="ai fullstack" data-tilt-max="9">
+            <div class="proj-header">
+              <span class="proj-index">03</span>
+              <span class="badge cyan">CV · Secure WSS</span>
+            </div>
+            <h3>AyuShare — Gesture Physical Device Handoff</h3>
+            <p>
+              Zero-cloud laptop–mobile screenshot and camera photo transfer triggered by real-time MediaPipe &amp; OpenCV hand gestures (<em>Open Palm, Fist, Peace Sign</em>) over encrypted local HTTPS/WSS WebSockets with a glassmorphic mobile client.
+            </p>
+            <div class="tech-tags">
+              <span>Python</span><span>MediaPipe</span><span>OpenCV</span><span>HTTPS/WSS</span><span>HTML5/CSS</span>
+            </div>
+            <div class="proj-actions">
+              <a href="https://github.com/Ayushman-Choudhary622/AyuShare" target="_blank" class="link-btn primary">GitHub Repo ↗</a>
+            </div>
+          </article>
+
+          <!-- vAyu-v2 & AyuGPT -->
+          <article class="proj-card tilt-card reveal" data-cat="ai fullstack" data-tilt-max="9">
+            <div class="proj-header">
+              <span class="proj-index">04</span>
+              <span class="badge cyan">Multi-LLM · Next.js 15</span>
+            </div>
+            <h3>vAyu-v2 &amp; AyuGPT_v1 — AI Workspaces</h3>
+            <p>
+              Edge-stored multi-modal generative workspace (<strong>vAyu-v2</strong>) and unified AI chat assistant (<strong>AyuGPT_v1</strong>) integrating Google Gemini (1.5/2.0 Flash), Groq (Llama 3.3 70B), OpenRouter models, and zero-key DuckDuckGo web search.
+            </p>
+            <div class="tech-tags">
+              <span>Next.js 15</span><span>TypeScript</span><span>Vercel AI SDK</span><span>Tailwind</span>
+            </div>
+            <div class="proj-actions">
+              <a href="https://v-ayu-v2.vercel.app/" target="_blank" class="link-btn primary">vAyu-v2 Live ↗</a>
+              <a href="https://ayu-gpt-v1.vercel.app/" target="_blank" class="link-btn">AyuGPT Live ↗</a>
+              <a href="https://github.com/Ayushman-Choudhary622/AyuGPT_v1" target="_blank" class="link-btn">GitHub ↗</a>
+            </div>
+          </article>
+
+          <!-- AETHER & Infinite-Canvas & AyuEdu -->
+          <article class="proj-card tilt-card reveal" data-cat="fullstack" data-tilt-max="9">
+            <div class="proj-header">
+              <span class="proj-index">05</span>
+              <span class="badge cyan">Cloud Deployed</span>
+            </div>
+            <h3>AETHER · Infinite-Canvas · AyuEdu</h3>
+            <p>
+              Encrypted real-time messenger &amp; social web app (<strong>AETHER</strong>), unbounded collaborative TypeScript drawing board (<strong>Infinite-Canvas</strong>), and mobile-first Class 10 Board Exam PWA with Super Admin panel (<strong>AyuEdu</strong>).
+            </p>
+            <div class="tech-tags">
+              <span>TypeScript</span><span>JavaScript</span><span>PWA</span><span>Vercel</span>
+            </div>
+            <div class="proj-actions">
+              <a href="https://aether-sandy-six.vercel.app/" target="_blank" class="link-btn primary">AETHER ↗</a>
+              <a href="https://infinite-canvas-indol.vercel.app/" target="_blank" class="link-btn">Canvas ↗</a>
+              <a href="https://ayu-edu.vercel.app/" target="_blank" class="link-btn">AyuEdu ↗</a>
+            </div>
+          </article>
+
+          <!-- Project Sherlock & ARChemistry -->
+          <article class="proj-card tilt-card reveal" data-cat="3d fullstack" data-tilt-max="9">
+            <div class="proj-header">
+              <span class="proj-index">06</span>
+              <span class="badge indigo">3D Open-World &amp; WebAR</span>
+            </div>
+            <h3>Project Sherlock &amp; ARChemistry</h3>
+            <p>
+              Mobile-first 12-district 3D open-world co-op detective RPG built with <strong>Three.js</strong> &amp; <strong>Supabase Realtime</strong> (<strong>Sherlock</strong>), alongside browser-based Augmented Reality 3D molecular visualization apps (<strong>ARChemistry / AREdu</strong>).
+            </p>
+            <div class="tech-tags">
+              <span>Three.js</span><span>Supabase Realtime</span><span>PostgreSQL</span><span>WebAR (.glb)</span>
+            </div>
+            <div class="proj-actions">
+              <a href="https://github.com/Ayushman-Choudhary622/Sherlock" target="_blank" class="link-btn primary">Sherlock Repo ↗</a>
+              <a href="https://github.com/Ayushman-Choudhary622/ARChemistry" target="_blank" class="link-btn">ARChemistry ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HONORS VAULT ==================== -->
+    <section id="honors" class="section">
+      <div class="container">
+        <div class="sec-head-flex reveal">
+          <div>
+            <span class="sec-kicker">04 // VERIFIED TROPHY VAULT</span>
+            <h2 class="sec-title">National &amp; International <span class="accent">Honors</span></h2>
+          </div>
+          <div class="filter-bar" id="honorFilters">
+            <button class="filter-btn active" data-cls="all">All Years</button>
+            <button class="filter-btn" data-cls="10">Class X</button>
+            <button class="filter-btn" data-cls="9">Class IX</button>
+            <button class="filter-btn" data-cls="8">Classes VI–VIII</button>
+          </div>
+        </div>
+
+        <div class="honors-grid">
+          <div class="honor-tile tilt-card gold-border reveal" data-cls="10" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c10">CLASS X</span><span class="rank-pill gold">TOP 5 NATIONALLY · ₹75K</span></div>
+            <h4>vivo Ignite: Tech for Good (4th Ed., 2026)</h4>
+            <p>5th Place Nationwide &amp; Achiever 30 out of 38,000+ registrations &amp; 6,100+ ideas at Bharat Mandapam, New Delhi + 2 IITM Pravartak workshops.</p>
+          </div>
+
+          <div class="honor-tile tilt-card reveal" data-cls="10" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c10">CLASS X</span><span class="rank-pill">TOP 200 · RMO QUALIFIER</span></div>
+            <h4>IOQM 2026–27 (HBCSE / MTAI)</h4>
+            <p>Ranked among Top 200, qualified for 2nd Level RMO, and earned National &amp; Regional (Goa &amp; Maharashtra) Merit Certificates.</p>
+          </div>
+
+          <div class="honor-tile tilt-card gold-border reveal" data-cls="10" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c10">CLASS X</span><span class="rank-pill gold">1ST PRIZE · 2,500+ STUDENTS</span></div>
+            <h4>VNIT Nagpur AXIS'27 — Junior Science Olympiad</h4>
+            <p>1st Prize Winner (Trophy &amp; Gold Medal) in the Senior Category (8th–10th) at Junior Scientist'26.</p>
+          </div>
+
+          <div class="honor-tile tilt-card reveal" data-cls="10" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c10">CLASS X</span><span class="rank-pill">LEVEL 2 · DR. H. C. VERMA</span></div>
+            <h4>NAEST 2026, Raman Quiz, IPhyC &amp; VVM</h4>
+            <p>Cleared NAEST Level 1 &amp; Level 2 Prelims (Grade 9–M.Sc. pool); Raman Science Quiz Runner Up; IPhyC 2nd Level (Merit); VVM 2026–27 District 2nd Rank.</p>
+          </div>
+
+          <div class="honor-tile tilt-card gold-border reveal" data-cls="9" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c9">CLASS IX</span><span class="rank-pill gold">1ST WEST ZONE · 3.1L+ STUDENTS</span></div>
+            <h4>Vidyarthi Vigyan Manthan (VVM 2025–26)</h4>
+            <p>1st Rank in West Zone (8 states/UTs) at National Camp (IIT Gandhinagar) out of 3.1 lakh+ students across India &amp; Gulf; 1st in Vidarbha &amp; Nagpur District.</p>
+          </div>
+
+          <div class="honor-tile tilt-card reveal" data-cls="9" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c9">CLASS IX</span><span class="rank-pill">NATIONAL SILVER · NMTC L2</span></div>
+            <h4>Dr. Homi Bhabha Balvaidnyanik &amp; 57th NMTC</h4>
+            <p>National Silver Medal ('Balvaidnyanik' 2025–26) + 57th NMTC National Top 10% &amp; Level 2 Qualifier (plus Top 10% in 56th NMTC 2024).</p>
+          </div>
+
+          <div class="honor-tile tilt-card gold-border reveal" data-cls="8" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c8">CLASSES VI–IX</span><span class="rank-pill gold">4× STATE TOPPER · INDIA #3/#4</span></div>
+            <h4>National Sanskrit Olympiad (Samskrita Bharati)</h4>
+            <p>1st Rank in Maharashtra (Cl. VII, VIII, IX) &amp; 2nd (Cl. VI); 3rd Rank in India (Cl. VIII), 4th in India (Cl. IX), 7th (Cl. VII), 10th (Cl. VI).</p>
+          </div>
+
+          <div class="honor-tile tilt-card reveal" data-cls="8" data-tilt-max="8">
+            <div class="tile-top"><span class="cls-tag c8">CLASS VIII</span><span class="rank-pill">NATIONAL RANK 3 · SILVER</span></div>
+            <h4>VNIT AXIS'25, ALLEN Champ &amp; VVM</h4>
+            <p>National Rank 3 in VNIT AXIS'25 Wallstreet (Finance) Final; ALLEN Champ 2024 Silver Medal (Kota); 3rd in AXIS'23 &amp; '24 Ex-Quizit; VVM 2024–25 State Camp 3rd.</p>
+          </div>
+        </div>
+
+        <!-- Olympiad & Leadership Summary Panels -->
+        <div class="two-col-hud reveal">
+          <div class="glass-panel">
+            <h3>Olympiad Medals, Quizzing &amp; Coding</h3>
+            <ul class="hud-list">
+              <li><strong>SOF &amp; Humming Bird:</strong> SOF NSO Class IX 1st Rank Gold Medal (Level 2 Qualifier), Class VIII Int'l 169 / Zonal 8, Class VII School 1 Gold Medal; ISSO Class IX Zonal Gold Medal; IHO Int'l 41; 2× NCO School 1 Gold Medal; Humming Bird IMO Class IX 1st Rank Gold Medal (National 149).</li>
+              <li><strong>SilverZone (Class IX &amp; VII–VIII):</strong> Class IX 1st Rank Gold Medals across 7 subjects (Maths, Science, STEM, English L2 Qualifier, Social Science, Reasoning, Talent Hunt); Class VIII iiO Informatics Rank 90 / State 6; iOS L2 Top 200 (Rank 154 &amp; 179); ABHO Rank 81 / State 3.</li>
+              <li><strong>Physics, Quizzes &amp; Hackathons:</strong> IPhyC &amp; IAAC Certificates of Merit (Class IX); Twinning Owl Pride India Quiz (Top 25 Nationally); Heritage India Quiz (Zonals); ThinQ Navy Quiz (Level 2); SVC Hackathon Winner; HPE CodeWars 2025.</li>
+              <li class="muted-note"><em>Note: Class 10 SOF, SilverZone, NSTSE &amp; other Olympiad results are yet to be declared.</em></li>
+            </ul>
+          </div>
+
+          <div class="glass-panel">
+            <h3>Certifications, NCC &amp; Leadership</h3>
+            <ul class="hud-list">
+              <li><strong>Google Gemini Certification for Students (K12):</strong> Certified Nov 2026.</li>
+              <li><strong>NAEST 2026 &amp; IOQM 2026–27:</strong> IAPT / IIT Kanpur Level 2 Prelims &amp; HBCSE/TIFR Merit.</li>
+              <li><strong>NCC Cadet (Class IX):</strong> Earned <strong>NCC 'A' Certificate</strong> &amp; completed <strong>CATC Camp</strong>.</li>
+              <li><strong>AISSE 2026 Board Exam Scribe:</strong> Commended for selfless service writing CBSE Class 10 Board Exams.</li>
+              <li><strong>CBSE &amp; Skill India:</strong> Modules in Artificial Intelligence &amp; Financial Literacy (A &amp; B).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACADEMICS ==================== -->
+    <section id="academics" class="section">
+      <div class="container">
+        <div class="sec-title-wrap reveal">
+          <span class="sec-kicker">05 // SCHOLASTIC TELEMETRY</span>
+          <h2 class="sec-title">CBSE Academic <span class="accent">Track Record</span></h2>
+        </div>
+
+        <div class="glass-panel acad-panel reveal">
+          <div class="bars-wrap">
+            <div class="bar-row">
+              <div class="bar-meta"><span>Class VI (2022–23)</span><strong>98.33% · Sanskrit 100</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:98.33%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Class VII (2023–24)</span><strong>98.67% · Sanskrit 100</strong></div>
+              <div class="bar-track"><div class="bar-fill" style="--w:98.67%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Class VIII (2024–25)</span><strong>97.83% · Term-2 99.00% · Hindi 100</strong></div>
+              <div class="bar-track"><div class="bar-fill indigo" style="--w:97.83%"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>Class IX (2025–26)</span><strong>98.20% · Math 100 · Sanskrit 100 · AI 100</strong></div>
+              <div class="bar-track"><div class="bar-fill emerald" style="--w:98.20%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TERMINAL FOOTER ==================== -->
+    <footer class="hud-footer">
+      <div class="container footer-inner">
+        <div>
+          <div class="footer-title">CONNECT WITH AYUSHMAN</div>
+          <p class="footer-sub">Open to research collaborations, hackathons, and AI/full-stack engineering conversations.</p>
+        </div>
+        <div class="footer-actions">
+          <button id="copyEmailBtn" class="btn-3d glow-cyan" data-email="ayushman.choudhary2711@gmail.com">
+            <span>Copy Email</span>
+          </button>
+          <a href="assets/Ayushman_Choudhary_Resume.pdf" target="_blank" class="btn-3d glass">Download 3-Page Resume PDF</a>
+          <a href="https://github.com/Ayushman-Choudhary622" target="_blank" class="btn-3d glass">GitHub</a>
+          <a href="https://www.linkedin.com/in/ayushman-choudhary-893b4a314/" target="_blank" class="btn-3d glass">LinkedIn</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>AYUSHMAN CHOUDHARY // BUILT WITH THREE.JS + WEBGL + 3D HUD MOTION</span>
+        <span>NAGPUR, INDIA · CLASS X</span>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">Email copied to clipboard!</div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
